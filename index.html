@@ -1,0 +1,1771 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shreedeep Paudel | Portfolio</title>
+    <meta name="description" content="Official portfolio website of Shreedeep Paudel - Developer, Content Creator and Technology Enthusiast.">
+    <meta name="keywords" content="Shreedeep Paudel, Developer, Web Developer, Nepal, Portfolio, Technical Shreedeep">
+    <meta name="author" content="Shreedeep Paudel">
+
+    <link rel="icon" href="https://via.placeholder.com/32">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --bg: #0b1120;
+            --bg-light: #111827;
+            --card: rgba(255,255,255,0.06);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(255,255,255,0.1);
+            --shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        body.light {
+            --bg: #f8fafc;
+            --bg-light: #ffffff;
+            --card: rgba(15,23,42,0.05);
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(15,23,42,0.1);
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(99,102,241,0.15), transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(6,182,212,0.12), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: 0.3s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 12px auto;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(11,17,32,0.75);
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.light header {
+            background: rgba(255,255,255,0.8);
+        }
+
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-small {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            color: var(--muted);
+            font-size: clamp(20px, 3vw, 30px);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            width: 330px;
+            height: 390px;
+            border-radius: 35px;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: rotate(3deg);
+            box-shadow: 0 30px 80px rgba(99,102,241,0.25);
+        }
+
+        .profile-card-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-placeholder {
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .profile-placeholder i {
+            font-size: 100px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-card {
+            padding: 35px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .info-list {
+            margin-top: 25px;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .info-list strong {
+            color: var(--text);
+        }
+
+        .info-list span {
+            color: var(--muted);
+            text-align: right;
+        }
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 28px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: rgba(99,102,241,0.12);
+            color: var(--primary);
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================
+           SERVICES
+        ========================== */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service {
+            padding: 35px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .service i {
+            font-size: 35px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service h3 {
+            margin-bottom: 10px;
+        }
+
+        .service p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project {
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-image {
+            height: 190px;
+            background:
+                linear-gradient(135deg, var(--primary), var(--accent));
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+            color: white;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tag {
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 20px;
+            background: rgba(99,102,241,0.12);
+            color: var(--primary);
+        }
+
+        /* =========================
+           EDUCATION
+        ========================== */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 35px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border: 5px solid var(--bg);
+            border-radius: 50%;
+        }
+
+        .timeline-content {
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .timeline-content small {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .timeline-content p {
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: rgba(99,102,241,0.12);
+        }
+
+        .contact-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        form {
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-light);
+            color: var(--text);
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--primary);
+        }
+
+        /* =========================
+           SCROLL TOP
+        ========================== */
+
+        #scrollTop {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            display: none;
+            z-index: 500;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: var(--bg-light);
+                border-bottom: 1px solid var(--border);
+                display: none;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons,
+            .socials {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .skills-grid,
+            .services-grid,
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .skills-grid,
+            .services-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                width: 270px;
+                height: 320px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .nav-buttons {
+                margin-left: auto;
+                margin-right: 10px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+    <div class="container">
+        <nav>
+
+            <a href="#home" class="logo">
+                Shreedeep<span>.</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-buttons">
+
+                <button class="icon-btn" id="themeBtn" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <button class="icon-btn menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </div>
+
+        </nav>
+    </div>
+</header>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section id="home">
+
+    <div class="container">
+
+        <div class="hero">
+
+            <div class="hero-content reveal">
+
+                <div class="hero-small">
+                    HELLO, I'M
+                </div>
+
+                <h1>
+                    Shreedeep <span>Paudel</span>
+                </h1>
+
+                <h2>
+                    Developer • Content Creator • Tech Enthusiast
+                </h2>
+
+                <p>
+                    Welcome to my personal portfolio. I am passionate about
+                    technology, web development, programming, digital content
+                    and creating useful solutions for people.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-code"></i>
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-paper-plane"></i>
+                        Contact Me
+                    </a>
+
+                </div>
+
+                <div class="socials">
+
+                    <a href="#" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="#" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image reveal">
+
+                <div class="profile-card">
+
+                    <div class="profile-card-inner">
+
+                        <!-- Replace this with your photo -->
+
+                        <div class="profile-placeholder">
+                            <i class="fas fa-user"></i>
+                            <p>Your Photo Here</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span>About Me</span>
+            <h2>Who I Am</h2>
+            <p>
+                A short introduction about me, my interests and what I do.
+            </p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-card reveal">
+
+                <h3>I'm Shreedeep Paudel</h3>
+
+                <p>
+                    I am a technology enthusiast and aspiring developer
+                    interested in web development, programming and digital
+                    content creation.
+                </p>
+
+                <p>
+                    I enjoy learning new technologies and turning ideas into
+                    practical projects. My goal is to continuously improve my
+                    technical skills and create useful digital experiences.
+                </p>
+
+                <a href="#contact" class="btn btn-primary">
+                    Let's Work Together
+                </a>
+
+            </div>
+
+            <div class="about-card reveal">
+
+                <h3>Personal Information</h3>
+
+                <ul class="info-list">
+
+                    <li>
+                        <strong>Name</strong>
+                        <span>Shreedeep Paudel</span>
+                    </li>
+
+                    <li>
+                        <strong>Location</strong>
+                        <span>Nepal</span>
+                    </li>
+
+                    <li>
+                        <strong>Profession</strong>
+                        <span>Student / Developer</span>
+                    </li>
+
+                    <li>
+                        <strong>Interest</strong>
+                        <span>Technology & Programming</span>
+                    </li>
+
+                    <li>
+                        <strong>Website</strong>
+                        <span>shreedeeppaudel.com.np</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span>My Skills</span>
+            <h2>What I Know</h2>
+            <p>
+                Technologies and skills that I am learning and working with.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <h3>HTML</h3>
+                <p>
+                    Creating structured and semantic web pages.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fab fa-css3-alt"></i>
+                </div>
+                <h3>CSS</h3>
+                <p>
+                    Designing responsive and modern user interfaces.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fab fa-js"></i>
+                </div>
+                <h3>JavaScript</h3>
+                <p>
+                    Adding interactivity and dynamic functionality.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fab fa-php"></i>
+                </div>
+                <h3>PHP</h3>
+                <p>
+                    Learning server-side programming and web applications.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fab fa-laravel"></i>
+                </div>
+                <h3>Laravel</h3>
+                <p>
+                    Building modern PHP web applications.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Database</h3>
+                <p>
+                    Working with database concepts and SQL.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SERVICES
+========================= -->
+
+<section id="services" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span>Services</span>
+            <h2>What I Can Do</h2>
+            <p>
+                Basic services and areas where I can help.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service reveal">
+
+                <i class="fas fa-laptop-code"></i>
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Creating responsive and modern websites using HTML,
+                    CSS, JavaScript and other web technologies.
+                </p>
+
+            </div>
+
+            <div class="service reveal">
+
+                <i class="fas fa-palette"></i>
+
+                <h3>Web Design</h3>
+
+                <p>
+                    Designing clean, attractive and user-friendly website
+                    interfaces.
+                </p>
+
+            </div>
+
+            <div class="service reveal">
+
+                <i class="fas fa-video"></i>
+
+                <h3>Content Creation</h3>
+
+                <p>
+                    Creating technology-related digital content,
+                    tutorials and educational materials.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span>Portfolio</span>
+            <h2>My Projects</h2>
+            <p>
+                Some projects and ideas that represent my work.
+            </p>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    <i class="fas fa-globe"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Personal Portfolio</h3>
+
+                    <p>
+                        A responsive personal portfolio website designed
+                        to showcase skills, projects and contact information.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    <i class="fas fa-store"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Vegetable Market</h3>
+
+                    <p>
+                        A modern website concept for displaying vegetables,
+                        products and market information.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    <i class="fas fa-file-code"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Web Tools</h3>
+
+                    <p>
+                        Browser-based utility tools created using HTML,
+                        CSS and JavaScript.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Tools</span>
+                        <span class="tag">Web</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EDUCATION
+========================= -->
+
+<section id="education" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Education</span>
+
+            <h2>My Learning Journey</h2>
+
+            <p>
+                My academic and technical learning journey.
+            </p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+
+                    <small>Present</small>
+
+                    <h3>Bachelor of Information Management</h3>
+
+                    <p>
+                        Studying BIM and developing knowledge in programming,
+                        management, databases and information technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+
+                    <small>Technical Learning</small>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Learning HTML, CSS, JavaScript, PHP, Laravel,
+                        databases and modern web development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+
+                    <small>Continuous Learning</small>
+
+                    <h3>Technology & Content Creation</h3>
+
+                    <p>
+                        Exploring new technologies and creating educational
+                        and technology-focused digital content.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Contact</span>
+
+            <h2>Let's Talk</h2>
+
+            <p>
+                Have a project, question or idea? Send me a message.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info reveal">
+
+                <div class="contact-item">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <div>
+                        <h3>Email</h3>
+                        <p>hello@shreedeeppaudel.com.np</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fas fa-globe"></i>
+
+                    <div>
+                        <h3>Website</h3>
+                        <p>shreedeeppaudel.com.np</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fas fa-location-dot"></i>
+
+                    <div>
+                        <h3>Location</h3>
+                        <p>Nepal</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fas fa-share-nodes"></i>
+
+                    <div>
+                        <h3>Social Media</h3>
+                        <p>Connect with me online</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <form id="contactForm" class="reveal">
+
+                <div class="input-group">
+
+                    <label for="name">Your Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="email">Your Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="subject">Subject</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Enter subject"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="message">Message</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary">
+
+                    <i class="fas fa-paper-plane"></i>
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © <span id="year"></span>
+            <strong>Shreedeep Paudel</strong>.
+            All Rights Reserved.
+        </p>
+
+        <p style="margin-top: 7px;">
+            Built with HTML, CSS & JavaScript.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- Scroll Top -->
+
+<button id="scrollTop" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    /* =========================
+       MOBILE MENU
+    ========================== */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+
+        navLinks.classList.toggle("show");
+
+        const icon = menuBtn.querySelector("i");
+
+        if (navLinks.classList.contains("show")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+        } else {
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        }
+
+    });
+
+
+    /* Close mobile menu after clicking */
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("show");
+
+            const icon = menuBtn.querySelector("i");
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+
+        });
+
+    });
+
+
+    /* =========================
+       DARK / LIGHT MODE
+    ========================== */
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+
+        document.body.classList.add("light");
+
+        themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+
+    }
+
+
+    themeBtn.addEventListener("click", () => {
+
+        document.body.classList.toggle("light");
+
+        const isLight =
+            document.body.classList.contains("light");
+
+        localStorage.setItem(
+            "theme",
+            isLight ? "light" : "dark"
+        );
+
+        themeBtn.innerHTML = isLight
+            ? '<i class="fas fa-sun"></i>'
+            : '<i class="fas fa-moon"></i>';
+
+    });
+
+
+    /* =========================
+       ACTIVE NAVIGATION
+    ========================== */
+
+    const sections = document.querySelectorAll("section");
+    const links = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+
+        let current = "";
+
+        sections.forEach(section => {
+
+            const sectionTop =
+                section.offsetTop - 120;
+
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+
+        });
+
+        links.forEach(link => {
+
+            link.classList.remove("active");
+
+            if (
+                link.getAttribute("href") ===
+                "#" + current
+            ) {
+                link.classList.add("active");
+            }
+
+        });
+
+    });
+
+
+    /* =========================
+       SCROLL REVEAL
+    ========================== */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    const revealObserver =
+        new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+
+    /* =========================
+       SCROLL TO TOP
+    ========================== */
+
+    const scrollTop =
+        document.getElementById("scrollTop");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 500) {
+
+            scrollTop.style.display = "grid";
+
+        } else {
+
+            scrollTop.style.display = "none";
+
+        }
+
+    });
+
+
+    scrollTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* =========================
+       CONTACT FORM
+    ========================== */
+
+    const contactForm =
+        document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const name =
+            document.getElementById("name").value;
+
+        alert(
+            "Thank you, " +
+            name +
+            "! Your message has been received."
+        );
+
+        contactForm.reset();
+
+    });
+
+
+    /* =========================
+       CURRENT YEAR
+    ========================== */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+```
